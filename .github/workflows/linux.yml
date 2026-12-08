@@ -69,6 +69,10 @@ jobs:
       run: |
           source ./scripts/ci/linux/examples.sh
 
+    - name: CMake consumer
+      run: |
+          source ./scripts/ci/linux/consumer.sh
+
     - name: Standalone Plugins
       run: |
           source ./scripts/ci/linux/standalone.sh
