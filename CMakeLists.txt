@@ -80,7 +80,6 @@ set_directory_properties(PROPERTY ADDITIONAL_MAKE_CLEAN_FILES
     "${PDAL_OUTPUT_LIB_DIR}/*")
 
 if(WIN32)
-  add_definitions("-DPDAL_DLL_EXPORT=1")
   set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY_${CMAKE_BUILD_TYPE} "${PDAL_OUTPUT_LIB_DIR}" )
   set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_${CMAKE_BUILD_TYPE} "${PDAL_OUTPUT_BIN_DIR}" )
   # ---[ Windows requires DLLs (shared libraries) to be installed in
@@ -313,13 +312,6 @@ target_include_directories(${PDAL_LIB_NAME}
 target_compile_definitions(${PDAL_LIB_NAME}
     PRIVATE
     H3_PREFIX=PDALH3)
-
-if(WIN32)
-    target_compile_definitions(${PDAL_LIB_NAME}
-        PUBLIC
-            PDAL_DLL_EXPORT=1
-    )
-endif(WIN32)
 
 set_target_properties(${PDAL_LIB_NAME} PROPERTIES
     VERSION ${PDAL_BUILD_VERSION}

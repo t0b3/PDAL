@@ -55,10 +55,8 @@ macro(PDAL_ADD_LIBRARY _name)
     target_include_directories(${_name} PRIVATE
         ${PDAL_INCLUDE_DIR})
     pdal_lib_compile_settings(${_name})
-    if (NOT ${PDAL_LIB_TYPE} STREQUAL "STATIC")
-        target_compile_definitions(${_name} PRIVATE PDAL_DLL_EXPORT)
-    else ()
-       set_target_properties(${_name} PROPERTIES POSITION_INDEPENDENT_CODE ON)
+    if (${PDAL_LIB_TYPE} STREQUAL "STATIC")
+        set_target_properties(${_name} PROPERTIES POSITION_INDEPENDENT_CODE ON)
     endif()
 
     target_compile_features (${_name}
@@ -106,7 +104,6 @@ macro(PDAL_ADD_FREE_LIBRARY _name _library_type _pdal_lib_type)
     # Don't install static libraries - they're already built into libpdalXXX
     # Unless pdal is built statically
     if (NOT ${_library_type} STREQUAL "STATIC" OR ${_pdal_lib_type} STREQUAL "STATIC")
-        target_compile_definitions(${_name} PRIVATE PDAL_DLL_EXPORT)
         install(TARGETS ${_name}
             EXPORT PDALTargets
             RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
@@ -153,7 +150,6 @@ macro(PDAL_ADD_PLUGIN _name _type _shortname)
         # Enable C++17 standard compliance
         CXX_STANDARD 17
     )
-    target_compile_definitions(${${_name}} PRIVATE PDAL_DLL_EXPORT)
     if (PDAL_ADD_PLUGIN_SYSTEM_INCLUDES)
         target_include_directories(${${_name}} SYSTEM PRIVATE
             ${PDAL_ADD_PLUGIN_SYSTEM_INCLUDES})
