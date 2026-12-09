@@ -55,7 +55,7 @@ macro(PDAL_ADD_LIBRARY _name)
     target_include_directories(${_name} PRIVATE
         ${PDAL_INCLUDE_DIR})
     pdal_lib_compile_settings(${_name})
-    if (NOT ${_library_type} STREQUAL "STATIC")
+    if (NOT ${PDAL_LIB_TYPE} STREQUAL "STATIC")
         target_compile_definitions(${_name} PRIVATE PDAL_DLL_EXPORT)
     else ()
        set_target_properties(${_name} PROPERTIES POSITION_INDEPENDENT_CODE ON)
