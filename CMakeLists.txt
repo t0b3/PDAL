@@ -41,6 +41,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # Name of C++ library
 #
 set(PDAL_LIB_NAME pdalcpp)
+# File name of the C++ library (lib<name>.so). Defined here, before the
+# subdirectories, because apps/ uses it to generate pdal.pc.
+set(PDALCPP_LIB_OUTPUT_NAME "pdalcpp" CACHE STRING "Name of the PDALCPP library")
 
 set(PDAL_KAZHDAN_LIB_NAME pdal_kazhdan)
 set(PDAL_LEPCC_LIB_NAME pdal_lepcc)
@@ -317,8 +320,6 @@ if(WIN32)
             PDAL_DLL_EXPORT=1
     )
 endif(WIN32)
-
-set(PDALCPP_LIB_OUTPUT_NAME "pdalcpp" CACHE STRING "Name of the PDALCPP library")
 
 set_target_properties(${PDAL_LIB_NAME} PROPERTIES
     VERSION ${PDAL_BUILD_VERSION}
